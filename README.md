@@ -1,43 +1,82 @@
-# Análisis de embudo de conversión y experimento A/A/B en e‑commerce
+# ¿Dónde se pierden nuestros clientes? Análisis del embudo y test A/A/B del nuevo diseño UX
 
-Proyecto enfocado en analizar el comportamiento de los usuarios dentro del embudo de conversión y evaluar la consistencia de las métricas mediante un experimento A/A/B. Incluye limpieza de datos, análisis estadístico y visualización con Python.
+## 📋 Contexto del Proyecto
 
-## Estructura del proyecto
+Trabajamos en una empresa emergente que vende productos alimenticios. El objetivo es investigar el comportamiento de los usuarios en la aplicación para identificar oportunidades de mejora.
 
-La estructura de carpetas utilizada en este proyecto es la siguiente:
+El equipo de diseño quiere cambiar las fuentes de la aplicación, pero la gerencia tiene dudas sobre si esto afectará negativamente la experiencia del usuario. Para tomar una decisión basada en datos, decidimos ejecutar un **test A/A/B** que compara:
+- **Grupo A (Control 1):** Fuentes antiguas
+- **Grupo A (Control 2):** Fuentes antiguas  
+- **Grupo B (Prueba):** Fuentes nuevas
 
-notebooks/        # Jupyter Notebooks del análisis
-src/              # Funciones auxiliares y código reutilizable
-data/             # Archivos de datos utilizados en el proyecto
-results/          # Gráficos, tablas y resultados generados
-venv/             # Entorno virtual (no se sube a GitHub)
-README.md         # Documentación del proyecto
-requirements.txt  # Dependencias del entorno
-.gitignore        # Exclusiones para Git
+## 🎯 Preguntas a Responder
 
-## Requisitos
+1. **¿Cuál es el embudo de conversión?**
+   - ¿Cómo los usuarios avanzan desde la pantalla inicial hasta completar la compra?
+   - ¿En qué etapas se pierden más usuarios?
+   - ¿Cuántos usuarios realmente llegan a la etapa de pago?
 
-Para ejecutar este proyecto se recomienda instalar las dependencias listadas en el archivo `requirements.txt`.
+2. **¿El cambio de fuentes afecta el comportamiento?**
+   - ¿Hay diferencias significativas entre el Grupo B (nuevas fuentes) y los Grupos A (fuentes antiguas)?
+   - ¿Los dos Grupos de Control son comparables? (validación del test)
 
-## Instalación
+## 🔧 Mi Proceso
 
-Para instalar las dependencias del proyecto, ejecuta el siguiente comando:
+**Preparación de datos:**
+- Estandaricé columnas, convertí timestamps y normalicé eventos
+- Eliminé duplicados para garantizar un análisis limpio sin sesgos
 
-```bash
-pip install -r requirements.txt
+**Análisis exploratorio (EDA):**
+- Validé cantidad de eventos, usuarios únicos y período de cobertura
+- Identifiqué que los datos más antiguos tenían inconsistencias, filtré al período completo (2019-08-01 a 2019-08-07)
 
-## Uso del proyecto
+![Cobertura temporal de datos](./results/temporal_coverage.png)
 
-Para ejecutar el análisis, abre el notebook ubicado en la carpeta `notebooks/`:
-Asegúrate de tener un entorno virtual activo y las dependencias instaladas antes de ejecutar las celdas.
+- Perdí 2,826 registros pero mantuve validez comparativa entre grupos
 
-## Resultados
+**Análisis del embudo:**
+- Cuantifiqué la secuencia lógica: Pantalla Principal → Ofertas → Carrito → Pago
+- Identifiqué que el tutorial era independiente del flujo principal
+- Medí proporción de usuarios por evento y caída entre etapas
 
-Los gráficos, tablas y archivos generados durante el análisis se almacenan en la carpeta `results/`.  
-Aquí se guardan automáticamente las salidas producidas por el notebook.
+![Embudo de conversión](./results/funnel_conversion.png)
 
-## Autor
+**Validación del test A/A/B:**
+- Validé comparabilidad entre grupos (A vs A vs B)
 
-Proyecto desarrollado por Fernando Mercado.  
-- LinkedIn: https://www.linkedin.com/in/fernando-mercado-445974406  
-- GitHub: https://github.com/Fernando-a19
+![Comparación entre grupos](./results/grupos_comparacion.png)
+
+- Realicé 12 pruebas de hipótesis (4 eventos × 3 comparaciones)
+- Usé α = 0.05 y α = 0.1 para evaluar significancia
+
+## 📊 Resultados
+
+### Métricas principales del embudo:
+- **Mayor caída identificada:** 38% entre la etapa A y B  
+- **Tasa de conversión final:** 46.97% completó todo el recorrido  
+- **Diferencia entre grupos:** Solo 2,231 observaciones de variación sobre ~75,000 usuarios (sin sesgo)
+
+### Conclusión de pruebas estadísticas:
+
+Se realizaron pruebas de hipótesis para cada evento en cada comparación entre grupos. Considerando 4 eventos y 3 comparaciones (246–247, 247–248 y 246–248), se ejecutaron un total de **12 pruebas estadísticas**.
+
+Con un nivel de significancia de **α = 0.05**, no se detectaron diferencias estadísticamente significativas entre los grupos en ninguno de los eventos analizados.
+
+Un nivel de significancia de **α = 0.1** implicaría aceptar una probabilidad del 10% de cometer un error tipo I (falso positivo). No obstante, el **p-value más bajo obtenido fue 0.105342**, valor superior tanto a 0.05 como a 0.1. Por lo tanto, incluso al aumentar el nivel de significancia, ninguna prueba resultaría significativa.
+
+**En consecuencia:** No existe evidencia estadística suficiente para afirmar que el cambio de fuentes genere un efecto significativo en el comportamiento de los usuarios.
+
+## 💡 Recomendaciones
+
+1. **Sobre el cambio de fuentes:** El nuevo diseño no mostró impacto estadísticamente significativo. Se recomienda revertir el cambio por ahora, a menos que existan otras razones de negocio que justifiquen mantenerlo.
+
+2. **Enfoque en optimización:** La mayor oportunidad está en la etapa A→B donde se pierden el 38% de los usuarios. Se sugiere investigar qué causas generan esta caída y ejecutar mejoras específicas en esa etapa.
+
+## 📁 Código y Documentación
+
+- [Notebook completo](./notebooks/sprint12%20proyecto.ipynb)
+- [Código auxiliar](./src/)
+
+---
+
+**Stack:** Python • Pandas • NumPy • Matplotlib • SciPy (pruebas estadísticas)
