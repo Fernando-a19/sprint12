@@ -1,80 +1,172 @@
-# ¿Dónde se pierden nuestros clientes? Análisis del embudo y test A/A/B del nuevo diseño UX
+# ¿Dónde se pierden nuestros clientes? Análisis del embudo de conversión y validación de test A/A/B
 
-## 📋 Contexto del Proyecto
+## 📋 Contexto del proyecto
 
-Trabajamos en una empresa emergente que vende productos alimenticios. El objetivo es investigar el comportamiento de los usuarios en la aplicación para identificar oportunidades de mejora.
+En este proyecto trabajé con los datos de una empresa emergente dedicada a la venta de productos alimenticios mediante una aplicación móvil. El objetivo fue comprender el recorrido de los usuarios dentro de la aplicación, identificar en qué etapa abandonan el proceso de compra y evaluar si un cambio en el diseño de la interfaz afecta su comportamiento.
 
-El equipo de diseño quiere cambiar las fuentes de la aplicación, pero la gerencia tiene dudas sobre si esto afectará negativamente la experiencia del usuario. Para tomar una decisión basada en datos, decidimos ejecutar un **test A/A/B** que compara:
-- **Grupo A (Control 1):** Fuentes antiguas
-- **Grupo A (Control 2):** Fuentes antiguas  
-- **Grupo B (Prueba):** Fuentes nuevas
+Para responder esta última pregunta, la empresa implementó un **test A/A/B** con tres grupos de usuarios:
 
-## 🎯 Preguntas a Responder
+* **Grupo A (246):** Diseño original (fuentes antiguas)
+* **Grupo A (247):** Diseño original (fuentes antiguas)
+* **Grupo B (248):** Nuevo diseño (fuentes nuevas)
 
-1. **¿Cuál es el embudo de conversión?**
-   - ¿Cómo los usuarios avanzan desde la pantalla inicial hasta completar la compra?
-   - ¿En qué etapas se pierden más usuarios?
-   - ¿Cuántos usuarios realmente llegan a la etapa de pago?
+La existencia de dos grupos de control permite validar que la asignación de usuarios fue correcta antes de evaluar el impacto del nuevo diseño.
 
-2. **¿El cambio de fuentes afecta el comportamiento?**
-   - ¿Hay diferencias significativas entre el Grupo B (nuevas fuentes) y los Grupos A (fuentes antiguas)?
-   - ¿Los dos Grupos de Control son comparables? (validación del test)
+---
 
-## 🔧 Mi Proceso
+## 🎯 Objetivos del análisis
 
-**Preparación de datos:**
-- Estandaricé columnas, convertí timestamps y normalicé eventos
-- Eliminé duplicados para garantizar un análisis limpio sin sesgos
+### Embudo de conversión
 
-**Análisis exploratorio (EDA):**
-- Validé cantidad de eventos, usuarios únicos y período de cobertura
-- Identifiqué que los datos más antiguos tenían inconsistencias, filtré al período completo (2019-08-01 a 2019-08-07)
+* Analizar el recorrido de los usuarios desde la pantalla principal hasta la compra.
+* Identificar en qué etapa ocurre la mayor pérdida de usuarios.
+* Calcular la conversión total del embudo.
+
+### Validación del experimento
+
+* Comprobar que ambos grupos de control presentan un comportamiento equivalente.
+* Determinar si el cambio de tipografía genera diferencias significativas en el comportamiento de los usuarios.
+
+---
+
+## 🔧 Proceso de trabajo
+
+### Preparación de los datos
+
+Antes del análisis realicé un proceso de limpieza para asegurar que los resultados fueran confiables.
+
+Las principales tareas fueron:
+
+* Estandarización de nombres de columnas.
+* Conversión de marcas de tiempo al formato adecuado.
+* Normalización de nombres de eventos.
+* Eliminación de registros duplicados para evitar sesgos en el análisis.
+
+---
+
+## 📊 Análisis exploratorio (EDA)
+
+### 1. Cobertura temporal de los datos
+
+Primero verifiqué el período cubierto por la información, la cantidad de eventos registrados y el número de usuarios únicos.
 
 <img width="420" height="355" alt="Cobertura temporal" src="https://github.com/user-attachments/assets/e53c1c25-fec6-40ab-88b8-9368b6da39be" />
 
-- Perdí 2,826 registros pero mantuve validez comparativa entre grupos
+### Conclusión
 
-**Análisis del embudo:**
-- Cuantifiqué la secuencia lógica: Pantalla Principal → Ofertas → Carrito → Pago
-- Identifiqué que el tutorial era independiente del flujo principal
-- Medí proporción de usuarios por evento y caída entre etapas
-  
-**Validación del test A/A/B:**
-- Validé comparabilidad entre grupos (A vs A vs B)
+El histograma muestra que los datos **no tienen una distribución uniforme durante todo el período analizado**. Entre el **25 y el 31 de julio de 2019** existe un crecimiento progresivo que indica que los registros aún no estaban completos.
+
+Para evitar que esta situación afectara el análisis, decidí trabajar únicamente con el período comprendido entre el **1 y el 7 de agosto de 2019**, donde la captura de eventos ya es consistente.
+
+Esta decisión eliminó **2,826 registros**, pero permitió realizar comparaciones confiables entre los tres grupos.
+
+---
+
+### 2. Popularidad de los eventos
+
+Posteriormente analicé la cantidad de usuarios que participaron en cada evento para identificar el flujo general dentro de la aplicación.
 
 <img width="1189" height="590" alt="image" src="https://github.com/user-attachments/assets/5afbb705-84a9-4f53-85a9-9a2f9a2c5cf9" />
 
-- Realicé 12 pruebas de hipótesis (4 eventos × 3 comparaciones)
-- Usé α = 0.05 y α = 0.1 para evaluar significancia
+### Conclusión
+
+Los eventos siguen una secuencia lógica dentro del proceso de compra.
+
+* **Main Screen Appear:** aproximadamente 2,450–2,480 usuarios.
+* **Offers Screen Appear:** aproximadamente 1,530–1,545 usuarios.
+* **Cart Screen Appear:** aproximadamente 1,240–1,270 usuarios.
+* **Payment Screen Successful:** aproximadamente 1,160–1,202 usuarios.
+* **Tutorial:** entre 280 y 840 usuarios, evento que no forma parte del flujo principal.
+
+Además, ambos grupos de control presentan distribuciones prácticamente idénticas, lo que representa una primera evidencia de que el experimento fue correctamente particionado.
+
+---
+
+## 📈 Análisis del embudo de conversión
+
+### 3. Embudo de conversión
+
+A continuación construí el embudo utilizando la secuencia principal del recorrido de compra:
+
+**Pantalla principal → Ofertas → Carrito → Pago**
+
+*(Insertar gráfico del embudo)*
+
+### Conclusión
+
+La mayor pérdida de usuarios ocurre en el primer paso del recorrido.
+
+* **Pantalla Principal → Ofertas:** 62% de retención (**38% de abandono**).
+* **Ofertas → Carrito:** 81% de retención.
+* **Carrito → Pago:** 95% de retención.
+
+En total, **el 46.97% de los usuarios que ingresan a la aplicación llegan hasta la pantalla de pago**, lo que convierte a la transición entre la pantalla principal y la sección de ofertas en el principal punto de mejora del proceso.
+
+---
+
+## 🧪 Validación del test A/A/B
+
+### 4. Pruebas estadísticas
+
+Para validar el experimento ejecuté pruebas de hipótesis sobre cada uno de los cuatro eventos principales.
+
+Se realizaron tres comparaciones:
+
+* Grupo 246 vs Grupo 247 (A/A)
+* Grupo 246 vs Grupo 248 (A/B)
+* Grupo 247 vs Grupo 248 (A/B)
+
+En total se realizaron **12 pruebas estadísticas**.
+
+También revisé la distribución de usuarios entre grupos y encontré únicamente **2,231 observaciones de diferencia sobre aproximadamente 75,000 registros por grupo**, una variación cercana al **3%**, suficientemente pequeña para considerar que la asignación fue equilibrada.
+
+---
 
 ## 📊 Resultados
 
-### Métricas principales del embudo:
-- **Mayor caída identificada:** 38% entre la etapa A y B  
-- **Tasa de conversión final:** 46.97% completó todo el recorrido  
-- **Diferencia entre grupos:** Solo 2,231 observaciones de variación sobre ~75,000 usuarios (sin sesgo)
+### Principales métricas
 
-### Conclusión de pruebas estadísticas:
+* Mayor pérdida de usuarios: **38%** entre Pantalla Principal y Ofertas.
+* Conversión total del embudo: **46.97%**.
+* Distribución entre grupos equilibrada, sin evidencia de sesgo en la asignación.
 
-Se realizaron pruebas de hipótesis para cada evento en cada comparación entre grupos. Considerando 4 eventos y 3 comparaciones (246–247, 247–248 y 246–248), se ejecutaron un total de **12 pruebas estadísticas**.
+### Resultados de las pruebas de hipótesis
 
-Con un nivel de significancia de **α = 0.05**, no se detectaron diferencias estadísticamente significativas entre los grupos en ninguno de los eventos analizados.
+Con un nivel de significancia de **α = 0.05**, ninguna de las doce pruebas mostró diferencias estadísticamente significativas.
 
-Un nivel de significancia de **α = 0.1** implicaría aceptar una probabilidad del 10% de cometer un error tipo I (falso positivo). No obstante, el **p-value más bajo obtenido fue 0.105342**, valor superior tanto a 0.05 como a 0.1. Por lo tanto, incluso al aumentar el nivel de significancia, ninguna prueba resultaría significativa.
+También evalué el escenario utilizando **α = 0.10**. Sin embargo, el **p-value más pequeño obtenido fue 0.105342**, valor que continúa siendo superior al nivel de significancia.
 
-**En consecuencia:** No existe evidencia estadística suficiente para afirmar que el cambio de fuentes genere un efecto significativo en el comportamiento de los usuarios.
+Por lo tanto, **ninguna comparación resulta estadísticamente significativa**, incluso utilizando un criterio menos estricto.
+
+En consecuencia, **no existe evidencia suficiente para afirmar que el cambio de fuentes modifique el comportamiento de los usuarios dentro de la aplicación**.
+
+---
 
 ## 💡 Recomendaciones
 
-1. **Sobre el cambio de fuentes:** El nuevo diseño no mostró impacto estadísticamente significativo. Se recomienda revertir el cambio por ahora, a menos que existan otras razones de negocio que justifiquen mantenerlo.
+### Cambio de diseño
 
-2. **Enfoque en optimización:** La mayor oportunidad está en la etapa A→B donde se pierden el 38% de los usuarios. Se sugiere investigar qué causas generan esta caída y ejecutar mejoras específicas en esa etapa.
+El experimento indica que el cambio de tipografía **no produce un efecto estadísticamente significativo** sobre el comportamiento de los usuarios.
+
+Desde un enfoque basado en datos, **no existe evidencia que justifique implementar el nuevo diseño únicamente por su impacto en la conversión**. Si la empresa decide mantener el cambio, deberá sustentarse en razones de negocio, identidad visual o experiencia de marca.
+
+### Optimización del embudo
+
+La principal oportunidad de mejora se encuentra en la transición entre la **Pantalla Principal y la pantalla de Ofertas**, donde abandona el **38% de los usuarios**.
+
+Sería recomendable investigar aspectos como:
+
+* Claridad de la navegación.
+* Tiempo de carga.
+* Visibilidad de las ofertas.
+* Diseño de la pantalla inicial.
+* Mensajes.
+
+Pequeñas mejoras en esta etapa podrían generar un impacto mucho mayor que modificar únicamente la tipografía.
+
+---
 
 ## 📁 Código y Documentación
 
 - [Notebook completo](./notebooks/sprint12%20proyecto.ipynb)
 - [Código auxiliar](./src/)
-
----
-
-**Stack:** Python • Pandas • NumPy • Matplotlib • SciPy (pruebas estadísticas)
