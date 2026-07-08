@@ -90,10 +90,6 @@ A continuación construí el embudo utilizando la secuencia principal del recorr
 
 **Pantalla principal → Ofertas → Carrito → Pago**
 
-*(Insertar gráfico del embudo)*
-
-### Conclusión
-
 La mayor pérdida de usuarios ocurre en el primer paso del recorrido.
 
 * **Pantalla Principal → Ofertas:** 62% de retención (**38% de abandono**).
