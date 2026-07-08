@@ -30,7 +30,8 @@ El equipo de diseño quiere cambiar las fuentes de la aplicación, pero la geren
 - Validé cantidad de eventos, usuarios únicos y período de cobertura
 - Identifiqué que los datos más antiguos tenían inconsistencias, filtré al período completo (2019-08-01 a 2019-08-07)
 
-![Cobertura temporal de datos](./results/temporal_coverage.png)
+<img width="589" height="499" alt="image" src="https://github.com/user-attachments/assets/e53c1c25-fec6-40ab-88b8-9368b6da39be" />
+
 
 - Perdí 2,826 registros pero mantuve validez comparativa entre grupos
 
