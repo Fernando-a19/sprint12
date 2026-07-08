@@ -30,8 +30,7 @@ El equipo de diseño quiere cambiar las fuentes de la aplicación, pero la geren
 - Validé cantidad de eventos, usuarios únicos y período de cobertura
 - Identifiqué que los datos más antiguos tenían inconsistencias, filtré al período completo (2019-08-01 a 2019-08-07)
 
-<img width="589" height="499" alt="image" src="https://github.com/user-attachments/assets/e53c1c25-fec6-40ab-88b8-9368b6da39be" />
-
+<img width="420" height="355" alt="Cobertura temporal" src="https://github.com/user-attachments/assets/e53c1c25-fec6-40ab-88b8-9368b6da39be" />
 
 - Perdí 2,826 registros pero mantuve validez comparativa entre grupos
 
@@ -40,13 +39,12 @@ El equipo de diseño quiere cambiar las fuentes de la aplicación, pero la geren
 - Identifiqué que el tutorial era independiente del flujo principal
 - Medí proporción de usuarios por evento y caída entre etapas
 
-<img width="617" height="590" alt="ol5f35n3" src="https://github.com/user-attachments/assets/a2afdbc3-f9e0-4433-a4d3-5403e8d80a15" />
-
+<img width="440" height="420" alt="Embudo conversión" src="https://github.com/user-attachments/assets/a2afdbc3-f9e0-4433-a4d3-5403e8d80a15" />
 
 **Validación del test A/A/B:**
 - Validé comparabilidad entre grupos (A vs A vs B)
-  
-<img width="570" height="590" alt="w4uatcrt" src="https://github.com/user-attachments/assets/82a70c52-2e27-433e-a7dc-cd2e7fa83e62" />
+
+<img width="430" height="420" alt="Comparación grupos" src="https://github.com/user-attachments/assets/82a70c52-2e27-433e-a7dc-cd2e7fa83e62" />
 
 - Realicé 12 pruebas de hipótesis (4 eventos × 3 comparaciones)
 - Usé α = 0.05 y α = 0.1 para evaluar significancia
