@@ -40,12 +40,13 @@ El equipo de diseño quiere cambiar las fuentes de la aplicación, pero la geren
 - Identifiqué que el tutorial era independiente del flujo principal
 - Medí proporción de usuarios por evento y caída entre etapas
 
-![Embudo de conversión](./results/funnel_conversion.png)
+<img width="617" height="590" alt="ol5f35n3" src="https://github.com/user-attachments/assets/a2afdbc3-f9e0-4433-a4d3-5403e8d80a15" />
+
 
 **Validación del test A/A/B:**
 - Validé comparabilidad entre grupos (A vs A vs B)
-
-![Comparación entre grupos](./results/grupos_comparacion.png)
+  
+<img width="570" height="590" alt="w4uatcrt" src="https://github.com/user-attachments/assets/82a70c52-2e27-433e-a7dc-cd2e7fa83e62" />
 
 - Realicé 12 pruebas de hipótesis (4 eventos × 3 comparaciones)
 - Usé α = 0.05 y α = 0.1 para evaluar significancia
