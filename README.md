@@ -38,13 +38,11 @@ El equipo de diseño quiere cambiar las fuentes de la aplicación, pero la geren
 - Cuantifiqué la secuencia lógica: Pantalla Principal → Ofertas → Carrito → Pago
 - Identifiqué que el tutorial era independiente del flujo principal
 - Medí proporción de usuarios por evento y caída entre etapas
-
-<img width="440" height="420" alt="Embudo conversión" src="https://github.com/user-attachments/assets/a2afdbc3-f9e0-4433-a4d3-5403e8d80a15" />
-
+  
 **Validación del test A/A/B:**
 - Validé comparabilidad entre grupos (A vs A vs B)
 
-<img width="430" height="420" alt="Comparación grupos" src="https://github.com/user-attachments/assets/82a70c52-2e27-433e-a7dc-cd2e7fa83e62" />
+<img width="1189" height="590" alt="image" src="https://github.com/user-attachments/assets/5afbb705-84a9-4f53-85a9-9a2f9a2c5cf9" />
 
 - Realicé 12 pruebas de hipótesis (4 eventos × 3 comparaciones)
 - Usé α = 0.05 y α = 0.1 para evaluar significancia
