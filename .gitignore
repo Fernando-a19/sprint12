@@ -1,6 +1,17 @@
 
 # Entorno virtual
 venv/
+.venv/
 
 # Metadatos de Windows
 *:Zone.Identifier
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
