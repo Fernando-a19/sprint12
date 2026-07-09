@@ -1,0 +1,6 @@
+
+# Entorno virtual
+venv/
+
+# Metadatos de Windows
+*:Zone.Identifier
